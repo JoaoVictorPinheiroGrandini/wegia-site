@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeGIA – Web Gerenciador para Instituições Assistenciais</title>
+  <meta name="description" content="O WeGIA é um software livre criado no Cefet/RJ para ajudar ONGs na gestão, no controle e na transparência. Conheça o sistema, a parceria com o Cefet/RJ e como aderir.">
+  <meta name="theme-color" content="#1b5a8f">
+
+  <!-- Open Graph -->
+  <!-- TODO: trocar og:url e og:image por endereços absolutos quando o endereço definitivo do site (GitHub Pages ou domínio) estiver definido. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="WeGIA">
+  <meta property="og:title" content="WeGIA – Web Gerenciador para Instituições Assistenciais">
+  <meta property="og:description" content="Software livre do Cefet/RJ para a gestão de ONGs. Conheça o sistema, a parceria com estágio e como aderir.">
+  <meta property="og:url" content="https://www.wegia.org/">
+  <meta property="og:image" content="assets/img/logo-wegia.png">
+  <meta property="og:image:alt" content="Logotipo do WeGIA: uma letra W em azul e vermelho">
+
+  <link rel="icon" type="image/png" href="assets/img/logo-wegia.png">
+
+  <!-- Pico CSS 2.0.6: somente o CSS, versão fixa e com integrity (sem JavaScript). -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.0.6/css/pico.min.css"
+        integrity="sha384-7P0NVe9LPDbUCAF+fH2R8Egwz1uqNH83Ns/bfJY0fN2XCDBMUI2S9gGzIOIRBKsA"
+        crossorigin="anonymous">
+  <!-- Material Design Icons 7.4.47: mesma família de ícones do site atual (somente CSS + fonte). -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css"
+        integrity="sha384-HphS8cQyN+eYiJ5PMbzShG6qZdRtvHPVLPkYb8JwMkmNgaIxrFVDhQe3jIbq3EZ2"
+        crossorigin="anonymous">
+  <!-- Fontes Roboto e Playfair Display: as mesmas do site atual. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo-barra">
+      <a class="marca" href="#inicio">
+        <img src="assets/img/logo-wegia.png" alt="" width="40" height="40">
+        <span>WeGIA</span>
+      </a>
+
+      <!-- Menu para celular e tablet: abre e fecha sem JavaScript -->
+      <details class="menu-movel">
+        <summary>Menu</summary>
+        <nav aria-label="Menu principal">
+          <ul>
+            <li><a href="#inicio">O que é</a></li>
+            <li><a href="#por-que">Por que existe</a></li>
+            <li><a href="#video">Vídeo</a></li>
+            <li><a href="#software">WeGIA Software</a></li>
+            <li><a href="#projeto">WeGIA Projeto</a></li>
+            <li><a href="#demonstracao">Demonstração</a></li>
+            <li><a href="#instituicoes">Instituições</a></li>
+            <li><a href="#software-livre">Software livre</a></li>
+            <li><a href="#parceria">Parceria com o Cefet/RJ</a></li>
+            <li><a href="#hospedagem">Hospedagem</a></li>
+            <li><a href="#experimentacao">Teste de 60 dias</a></li>
+            <li><a href="#suporte">Suporte</a></li>
+            <li><a href="#adesao">Como aderir</a></li>
+            <li><a href="#perguntas">Perguntas frequentes</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Menu para telas largas (a partir de 64rem) -->
+      <nav class="menu-largo" aria-label="Menu principal">
+        <ul>
+          <li><a href="#inicio">O que é</a></li>
+          <li><a href="#software">Software</a></li>
+          <li><a href="#projeto">Projeto</a></li>
+          <li><a href="#demonstracao">Demonstração</a></li>
+          <li><a href="#parceria">Parceria</a></li>
+          <li><a href="#hospedagem">Hospedagem</a></li>
+          <li><a href="#adesao">Como aderir</a></li>
+          <li><a href="#perguntas">Dúvidas</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- 1. Apresentação -->
+    <section id="inicio" class="abertura" aria-labelledby="titulo-inicio">
+      <div class="heroi">
+        <div class="container heroi-conteudo">
+          <p class="sobretitulo">WeGIA</p>
+          <h1 id="titulo-inicio">Web Gerenciador para Instituições Assistenciais</h1>
+          <p class="heroi-texto">
+            O WeGIA é um software livre feito pela Extensão Universitária do Cefet/RJ
+            para melhorar a gestão, o controle e a transparência de instituições do terceiro setor no Brasil.
+          </p>
+          <div class="heroi-botoes">
+            <a class="botao botao-claro" role="button" href="#software">Conheça o sistema</a>
+            <a class="botao botao-contorno" role="button" href="#adesao">Como aderir</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container resumo-area">
+        <p class="destaque">
+          Nesta página você vai entender o sistema, como funciona a parceria com o Cefet/RJ
+          e o que a sua instituição precisa fazer para começar.
+        </p>
+
+        <h2 class="titulo-resumo">O nome WeGIA tem dois sentidos</h2>
+        <div class="resumo-duplo">
+          <article class="cartao cartao-software" aria-labelledby="resumo-software">
+            <p class="etiqueta">O sistema</p>
+            <h3 id="resumo-software">WeGIA Software</h3>
+            <p>
+              É o programa que a sua instituição usa pela internet.
+              Nele você cadastra pessoas, controla doações e estoque, organiza a agenda e muito mais.
+            </p>
+            <a class="botao-texto" href="#software">Ver o que o sistema faz</a>
+          </article>
+
+          <article class="cartao cartao-projeto" aria-labelledby="resumo-projeto">
+            <p class="etiqueta">A iniciativa</p>
+            <h3 id="resumo-projeto">WeGIA Projeto</h3>
+            <p>
+              É o projeto de extensão do Cefet/RJ que cria e melhora o sistema.
+              Por meio de parceria, estudantes estagiários trabalham no WeGIA para atender às instituições.
+            </p>
+            <a class="botao-texto" href="#projeto">Conhecer o projeto</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Por que o WeGIA existe -->
+    <section id="por-que" class="secao secao-clara" aria-labelledby="titulo-por-que">
+      <div class="container">
+        <h2 id="titulo-por-que">Por que o WeGIA existe</h2>
+        <p class="destaque">
+          Muitas ONGs fazem um trabalho importante com poucos recursos.
+          Controlar pessoas, doações e documentos no papel ou em planilhas soltas toma tempo e gera erros.
+        </p>
+        <p>O WeGIA nasceu para ajudar nisso. Com ele, a sua instituição pode:</p>
+        <ul class="lista-beneficios">
+          <li><strong>Organizar a gestão</strong> em um só lugar: pessoas, materiais, saúde, agenda e projetos.</li>
+          <li><strong>Ter mais controle</strong> sobre estoque, doações e atendimentos.</li>
+          <li><strong>Ser mais transparente</strong> com quem apoia a instituição.</li>
+          <li><strong>Usar menos papel</strong>, com mensagens entre setores dentro do sistema.</li>
+          <li><strong>Receber doações</strong> por cartão de crédito, Pix ou boleto.</li>
+        </ul>
+
+        <ul class="destaques">
+          <li>
+            <span class="icone-redondo mdi mdi-responsive" aria-hidden="true"></span>
+            <h3>Moderno</h3>
+            <p>Pode ser usado no computador, no tablet ou no celular.</p>
+          </li>
+          <li>
+            <span class="icone-redondo mdi mdi-school" aria-hidden="true"></span>
+            <h3>Ativo</h3>
+            <p>Conta com uma equipe ativa de desenvolvimento no Cefet/RJ.</p>
+          </li>
+          <li>
+            <span class="icone-redondo mdi mdi-account-key" aria-hidden="true"></span>
+            <h3>Seguro</h3>
+            <p>Tem vários níveis de acesso para as pessoas que usam o sistema.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Vídeo de apresentação -->
+    <section id="video" class="secao" aria-labelledby="titulo-video">
+      <div class="container estreito">
+        <h2 id="titulo-video">Vídeo de apresentação</h2>
+        <p>Assista à apresentação do WeGIA feita no Latinoware 2024, congresso latino-americano de software livre.</p>
+        <!-- TODO: confirmar com a equipe se M_DEXS-fZ3w ("Apresentação do WeGIA no Latinoware 2024", canal do Prof. Nilson Mori) deve ser o vídeo de apresentação do site. -->
+        <p class="pendente"><span class="pendente-rotulo">Informação a confirmar</span> A equipe ainda vai confirmar se este é o vídeo oficial de apresentação do site.</p>
+        <div class="video-moldura">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/M_DEXS-fZ3w"
+            title="Apresentação do WeGIA no Latinoware 2024 (vídeo do YouTube)"
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+        <p class="links-alternativos">
+          O vídeo não abriu?
+          <a href="https://www.youtube.com/watch?v=M_DEXS-fZ3w">Assista direto no YouTube</a>
+          ou veja a <a href="https://www.youtube.com/playlist?list=PLvRT7K1j00AM7kUT9Lha5r-reSMvgbpt1">lista com todos os vídeos do WeGIA</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. WeGIA Software -->
+    <section id="software" class="secao secao-software" aria-labelledby="titulo-software">
+      <div class="container">
+        <p class="etiqueta">O sistema</p>
+        <h2 id="titulo-software">WeGIA Software</h2>
+        <p class="destaque">
+          O WeGIA funciona pelo navegador de internet, no computador, no tablet ou no celular.
+          O sistema é dividido em módulos. Cada módulo cuida de uma parte do trabalho da instituição.
+        </p>
+
+        <!-- TODO: confirmar a lista completa de funcionalidades. Lista abaixo: README do repositório (commit 360b7f7). -->
+        <!-- TODO: o menu do sistema (web/html/menu.php) também tem o módulo Recepção (registro de entrada e saída). Confirmar se deve ser divulgado antes de incluir aqui. -->
+        <ul class="grade-modulos">
+          <li class="modulo">
+            <span class="icone-redondo mdi mdi-file-account" aria-hidden="true"></span>
+            <h3>Pessoas</h3>
+            <p>Cadastro de funcionários, voluntários e atendidos.</p>
+          </li>
+          <li class="modulo">
+            <span class="icone-redondo mdi mdi-barcode-scan" aria-hidden="true"></span>
+            <h3>Material e Patrimônio</h3>
+            <p>Controle do almoxarifado (o estoque) e das doações recebidas.</p>
+          </li>
+          <li class="modulo">
+            <span class="icone-redondo mdi mdi-comment-text" aria-hidden="true"></span>
+            <h3>Memorando</h3>
+            <p>Mensagens entre os setores da instituição, com menos papel.</p>
+          </li>
+          <li class="modulo">
+            <span class="icone-redondo mdi mdi-hand-heart" aria-hidden="true"></span>
+            <h3>Sócios &amp; Contribuição</h3>
+            <p>Captação de recursos com doações por cartão de crédito, Pix ou boleto.</p>
+          </li>
+          <li class="modulo">
+            <span class="icone-redondo mdi mdi-hospital-box" aria-hidden="true"></span>
+            <h3>Saúde</h3>
+            <p>Prontuário médico e controle de medicação de atendidos e funcionários.</p>
+          </li>
+          <li class="modulo">
+            <span class="icone-redondo mdi mdi-paw" aria-hidden="true"></span>
+            <h3>Pet</h3>
+            <p>Cadastro dos animais atendidos pela instituição.</p>
+          </li>
+          <li class="modulo">
+            <span class="icone-redondo mdi mdi-calendar-clock" aria-hidden="true"></span>
+            <h3>Agenda</h3>
+            <p>Escalas das equipes e lembretes.</p>
+          </li>
+          <li class="modulo">
+            <span class="icone-redondo mdi mdi-briefcase-outline" aria-hidden="true"></span>
+            <h3>Projetos</h3>
+            <p>Gerenciamento dos projetos da instituição.</p>
+          </li>
+        </ul>
+
+        <div class="software-tela">
+          <figure>
+            <img src="assets/img/wegia-tela-celular.png" width="782" height="1118" loading="lazy"
+                 alt="Tela inicial do WeGIA aberta no celular, com menu lateral e botões para Pessoas, Material e Patrimônio, Sócios, Contribuição e Configurações.">
+            <figcaption>Tela inicial do WeGIA no celular.</figcaption>
+          </figure>
+          <div>
+            <h3>Feito para o dia a dia</h3>
+            <p>A tela inicial mostra os módulos em botões grandes. Basta tocar no que você precisa.</p>
+            <p>O sistema também tem <strong>níveis de acesso</strong>: cada pessoa da equipe vê e usa só o que precisa.</p>
+          </div>
+        </div>
+        <p class="pendente"><span class="pendente-rotulo">Informação a confirmar</span> Esta lista mostra os módulos principais. A lista completa de funcionalidades ainda será confirmada pela equipe.</p>
+      </div>
+    </section>
+
+    <!-- 5. WeGIA Projeto -->
+    <section id="projeto" class="secao secao-projeto" aria-labelledby="titulo-projeto">
+      <div class="container">
+        <p class="etiqueta">A iniciativa</p>
+        <h2 id="titulo-projeto">WeGIA Projeto</h2>
+        <p class="destaque">
+          O WeGIA Projeto é uma ação de extensão universitária do Cefet/RJ.
+          Extensão é quando a universidade leva o que produz para ajudar a sociedade.
+        </p>
+        <div class="duas-colunas">
+          <div>
+            <h3>Objetivos</h3>
+            <ul>
+              <li>Criar e manter um sistema de gestão livre para o terceiro setor.</li>
+              <li>Melhorar a gestão, o controle e a transparência das instituições.</li>
+              <li>Envolver estudantes do Cefet/RJ, por meio de estágio, no trabalho com o sistema.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Como atua</h3>
+            <ul>
+              <li>Uma equipe ativa de desenvolvimento cuida do sistema.</li>
+              <li>Por meio de parceria, o Cefet/RJ disponibiliza estagiários para trabalhar no WeGIA e atender às demandas da instituição.</li>
+              <li>O código do sistema é público no <a href="https://github.com/LabRedesCefetRJ/WeGIA">repositório do GitHub</a>, e qualquer pessoa pode colaborar.</li>
+            </ul>
+          </div>
+        </div>
+        <p>
+          O projeto foi apresentado no Latinoware 2024, um congresso latino-americano de software livre.
+          <a href="https://doi.org/10.5753/latinoware.2024.245668">Leia o artigo sobre o WeGIA</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Demonstração -->
+    <section id="demonstracao" class="secao secao-destaque" aria-labelledby="titulo-demonstracao">
+      <div class="container estreito centro">
+        <h2 id="titulo-demonstracao">Veja o sistema funcionando</h2>
+        <p>
+          Existe uma versão de demonstração do WeGIA.
+          Ela é exclusiva para instituições ou pessoas interessadas no software.
+        </p>
+        <p>
+          <a class="botao" role="button" href="https://demo.wegia.org/">Acessar a demonstração</a>
+        </p>
+        <!-- TODO: confirmar o endereço oficial da demonstração e se há login/senha a divulgar. -->
+        <p class="pendente"><span class="pendente-rotulo">Informação a confirmar</span> O endereço da demonstração ainda será confirmado pela equipe.</p>
+      </div>
+    </section>
+
+    <!-- 7. Instituições participantes -->
+    <section id="instituicoes" class="secao" aria-labelledby="titulo-instituicoes">
+      <div class="container">
+        <h2 id="titulo-instituicoes">Instituições participantes</h2>
+        <p>Aqui vamos mostrar as instituições que já usam o WeGIA.</p>
+        <!-- TODO: incluir as instituições que usam o WeGIA somente após a equipe confirmar a lista e cada instituição autorizar a divulgação. Não incluir a instituição do modelo de convênio sem autorização. -->
+        <p class="pendente"><span class="pendente-rotulo">Informação a confirmar</span> A lista de instituições será publicada depois que cada uma autorizar a divulgação.</p>
+      </div>
+    </section>
+
+    <!-- 8. Software livre -->
+    <section id="software-livre" class="secao secao-clara" aria-labelledby="titulo-software-livre">
+      <div class="container">
+        <h2 id="titulo-software-livre">O que é software livre</h2>
+        <p class="destaque">
+          Software livre é um programa que pode ser usado, estudado, modificado e compartilhado.
+          O código, que é a “receita” do programa, fica aberto para todos.
+        </p>
+        <h3>O que isso significa para a sua instituição</h3>
+        <ul class="lista-beneficios">
+          <li><strong>Sem compra de licença:</strong> a instituição não paga para usar o programa.</li>
+          <li><strong>Sem ficar presa:</strong> o sistema não pertence a uma empresa que pode encerrá-lo ou mudar o preço.</li>
+          <li><strong>Transparência:</strong> qualquer pessoa pode ver como o sistema funciona.</li>
+          <li><strong>Melhoria coletiva:</strong> uma melhoria feita para uma instituição pode servir para todas.</li>
+        </ul>
+        <p>
+          Atenção: usar o programa não tem custo, mas manter o sistema no ar tem.
+          Veja a seção <a href="#hospedagem">Hospedagem</a>.
+        </p>
+        <!-- TODO: licença oficial pendente. README e LICENSE indicam CC BY 4.0; o instalador cita GPL; a demonstração cita GNU/GPL v3. Não citar licença específica até a equipe definir. -->
+        <p class="pendente"><span class="pendente-rotulo">Informação a confirmar</span> A licença oficial do WeGIA ainda está sendo definida pela equipe.</p>
+      </div>
+    </section>
+
+    <!-- 9. Parceria com o Cefet/RJ -->
+    <section id="parceria" class="secao" aria-labelledby="titulo-parceria">
+      <div class="container">
+        <h2 id="titulo-parceria">Parceria com o Cefet/RJ</h2>
+        <p class="destaque">
+          A parceria é formalizada por um <strong>convênio</strong> entre o Cefet/RJ e a instituição.
+          Convênio é um acordo assinado entre as duas partes.
+        </p>
+
+        <div class="caixa-beneficio">
+          <h3>O principal benefício</h3>
+          <p>
+            O Cefet/RJ disponibiliza <strong>estagiários</strong> para trabalhar no sistema WeGIA
+            e atender às demandas da sua instituição, <strong>sem cobrar por isso</strong>.
+          </p>
+          <p>
+            O custo da parceria com estágio para a instituição é o
+            <strong>seguro contra acidentes pessoais</strong> dos estagiários.
+            A hospedagem definitiva do sistema continua por conta da instituição.
+          </p>
+          <p class="pequeno">
+            A quantidade de estagiários, os prazos de atendimento e a disponibilidade
+            dependem de cada caso. Não há garantia de número de estagiários nem de atendimento imediato.
+          </p>
+        </div>
+
+        <h3>Como funciona o convênio</h3>
+        <ul>
+          <li>O convênio trata de atividades conjuntas para programas de estágio de estudantes, conforme a Lei do Estágio (Lei 11.788/2008).</li>
+          <li>Os estagiários do WeGIA fazem <strong>estágio obrigatório</strong>, que faz parte do curso. Por isso, a instituição <strong>não paga bolsa</strong> nem paga pelo trabalho. Paga apenas o seguro contra acidentes pessoais.</li>
+          <li>Cada estágio tem um <strong>Termo de Compromisso de Estágio (TCE)</strong>, assinado em 3 vias: pelo estudante, pela instituição e pelo Cefet/RJ.</li>
+          <li>Cada TCE dura de 1 semestre letivo até 2 anos.</li>
+          <li>A jornada do estagiário é combinada entre as partes, dentro dos limites da lei. Exemplo: até 6 horas por dia e 30 horas por semana, no ensino superior e no médio.</li>
+          <li>O estágio não cria vínculo de emprego, desde que as regras da lei sejam cumpridas.</li>
+          <li>O convênio vale por 5 anos. Qualquer uma das partes pode encerrá-lo com aviso por escrito de 30 dias.</li>
+        </ul>
+
+        <h3>Quem faz o quê</h3>
+        <p>Responsabilidades previstas no convênio de estágio:</p>
+        <table class="tabela-empilhada">
+          <caption>Responsabilidades no convênio de estágio</caption>
+          <thead>
+            <tr>
+              <th scope="col">Assunto</th>
+              <th scope="col">Instituição parceira</th>
+              <th scope="col">Cefet/RJ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Convênio</th>
+              <td data-rotulo="Instituição parceira">Assina o convênio e preenche o cadastro de contato.</td>
+              <td data-rotulo="Cefet/RJ">Assina o convênio com a instituição.</td>
+            </tr>
+            <tr>
+              <th scope="row">Seleção</th>
+              <td data-rotulo="Instituição parceira">Seleciona os estagiários de acordo com as suas atividades e os currículos dos cursos.</td>
+              <td data-rotulo="Cefet/RJ">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Seguro</th>
+              <td data-rotulo="Instituição parceira">Contrata o seguro contra acidentes pessoais para cada estagiário.</td>
+              <td data-rotulo="Cefet/RJ">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Termo de Compromisso (TCE)</th>
+              <td data-rotulo="Instituição parceira">Inclui no TCE o período do curso, a duração do estágio e os dados do seguro. Assina o TCE.</td>
+              <td data-rotulo="Cefet/RJ">Assina o TCE junto com o estudante e a instituição.</td>
+            </tr>
+            <tr>
+              <th scope="row">Acompanhamento</th>
+              <td data-rotulo="Instituição parceira">Combina a jornada do estagiário com o Cefet/RJ.</td>
+              <td data-rotulo="Cefet/RJ">Organiza, supervisiona e avalia o estágio.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>No uso do WeGIA, segundo a equipe do projeto (estes pontos não fazem parte do convênio):</p>
+        <table class="tabela-empilhada">
+          <caption>Responsabilidades no uso do sistema WeGIA</caption>
+          <thead>
+            <tr>
+              <th scope="col">Assunto</th>
+              <th scope="col">Instituição parceira</th>
+              <th scope="col">Equipe do WeGIA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Trabalho no sistema</th>
+              <td data-rotulo="Instituição parceira">Informa as suas demandas.</td>
+              <td data-rotulo="Equipe do WeGIA">Os estagiários trabalham no WeGIA para atender às demandas da instituição.</td>
+            </tr>
+            <tr>
+              <th scope="row">Hospedagem definitiva</th>
+              <td data-rotulo="Instituição parceira">Contrata e paga a hospedagem do sistema.</td>
+              <td data-rotulo="Equipe do WeGIA">Não é responsável pela hospedagem definitiva.</td>
+            </tr>
+            <tr>
+              <th scope="row">Suporte</th>
+              <td data-rotulo="Instituição parceira">Procura a equipe quando precisar de ajuda.</td>
+              <td data-rotulo="Equipe do WeGIA">Oferece suporte. Veja a seção <a href="#suporte">Suporte</a>.</td>
+            </tr>
+          </tbody>
+        </table>
+        <!-- TODO: confirmar se existe outro instrumento (termo, acordo) específico para o uso do WeGIA além do convênio de estágio. -->
+        <p class="pendente"><span class="pendente-rotulo">Informação a confirmar</span> A equipe vai confirmar se existe outro documento específico para o uso do WeGIA.</p>
+      </div>
+    </section>
+
+    <!-- 10. Hospedagem -->
+    <section id="hospedagem" class="secao secao-clara" aria-labelledby="titulo-hospedagem">
+      <div class="container">
+        <h2 id="titulo-hospedagem">Hospedagem: responsabilidade da instituição</h2>
+        <p class="destaque">
+          Hospedagem é o serviço que mantém o sistema ligado na internet o tempo todo,
+          em um computador próprio para isso, chamado servidor.
+        </p>
+        <div class="aviso-importante">
+          <p>
+            <strong>Importante:</strong> a hospedagem definitiva do WeGIA é responsabilidade da instituição.
+            A instituição escolhe, contrata e paga o serviço de hospedagem.
+            A equipe do projeto oferece suporte, mas <strong>não é responsável pela hospedagem definitiva</strong>.
+          </p>
+        </div>
+        <p>
+          Antes de contratar, a instituição pode testar o WeGIA por um período de experimentação.
+          Veja a próxima seção.
+        </p>
+      </div>
+    </section>
+
+    <!-- 11. Período de experimentação -->
+    <section id="experimentacao" class="secao" aria-labelledby="titulo-experimentacao">
+      <div class="container">
+        <h2 id="titulo-experimentacao">Período de experimentação: 60 dias para testar</h2>
+        <p class="destaque">
+          A instituição pode ter hospedagem gratuita por <strong>60 dias</strong> para testar o WeGIA.
+          É só um período de teste: <strong>não é hospedagem gratuita permanente</strong>.
+        </p>
+        <ul>
+          <li>A hospedagem de teste usa um código promocional do <strong>Linode (Akamai Cloud)</strong>, uma empresa de hospedagem.</li>
+          <li>Para receber o código, fale com a equipe do projeto. O código não é publicado neste site.</li>
+          <li>Depois dos 60 dias, a hospedagem passa a ser responsabilidade da instituição.</li>
+        </ul>
+        <div class="aviso-importante">
+          <p><strong>Atenção: o Linode é um serviço de outra empresa, com regras próprias.</strong> Antes de se cadastrar, verifique:</p>
+          <ul>
+            <li>se é preciso criar uma conta nova;</li>
+            <li>se é preciso informar cartão de crédito ou PayPal;</li>
+            <li>qual é o valor do crédito oferecido;</li>
+            <li>se haverá cobrança depois dos 60 dias ou quando o crédito acabar.</li>
+          </ul>
+          <p>
+            Para ter uma ideia: na <a href="https://www.linode.com/lp/free-credit-100-5000/">oferta pública do Linode</a>,
+            consultada em 30/11/2026, o crédito é de US$ 100 e vale por 60 dias. A oferta é só para contas novas
+            e exige um meio de pagamento (como cartão de crédito ou PayPal). O que passar do crédito,
+            ou for usado depois do prazo, é cobrado pelo preço normal.
+            As condições do código da equipe podem ser diferentes. Confirme antes de se cadastrar.
+          </p>
+        </div>
+        <!-- TODO: confirmar as condições do código do Linode (conta nova, cartão/PayPal, valor do crédito, cobrança após 60 dias ou fim do crédito) e como a instituição recebe o código. NUNCA publicar o código aqui. -->
+        <p class="pendente"><span class="pendente-rotulo">Informação a confirmar</span> As condições do código e a forma de recebê-lo ainda serão confirmadas pela equipe.</p>
+      </div>
+    </section>
+
+    <!-- 12. Suporte -->
+    <section id="suporte" class="secao secao-clara" aria-labelledby="titulo-suporte">
+      <div class="container">
+        <h2 id="titulo-suporte">Suporte</h2>
+        <p class="destaque">A equipe do WeGIA Projeto oferece suporte às instituições.</p>
+        <ul>
+          <li>Ajuda para implantar o WeGIA na instituição.</li>
+          <li>Na parceria com estágio, estagiários trabalham no sistema para atender às demandas da instituição.</li>
+        </ul>
+        <p>O suporte não inclui a hospedagem definitiva, que é responsabilidade da instituição.</p>
+        <!-- TODO: confirmar limites e condições do suporte (o que está incluído, canais, horários). -->
+        <p class="pendente"><span class="pendente-rotulo">Informação a confirmar</span> Os limites e as condições do suporte ainda serão confirmados pela equipe.</p>
+
+        <div class="chamada">
+          <p>Precisa de ajuda para implantar o WeGIA na sua instituição?</p>
+          <a class="botao botao-claro" role="button" href="#contato">Fale conosco</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Processo de adesão -->
+    <section id="adesao" class="secao" aria-labelledby="titulo-adesao">
+      <div class="container">
+        <h2 id="titulo-adesao">Como aderir ao WeGIA</h2>
+        <p>Veja os passos para a sua instituição começar a usar o sistema e formalizar a parceria.</p>
+        <!-- TODO: confirmar etapas, ordem e documentos da adesão. Os passos abaixo são uma proposta montada a partir das informações conhecidas. -->
+        <p class="pendente"><span class="pendente-rotulo">Informação a confirmar</span> As etapas, a ordem e os documentos da adesão ainda serão confirmados pela equipe.</p>
+        <ol class="etapas">
+          <li>
+            <h3>Conheça o WeGIA</h3>
+            <p>Leia esta página, assista ao <a href="#video">vídeo</a> e explore a <a href="#demonstracao">demonstração</a>.</p>
+          </li>
+          <li>
+            <h3>Fale com a equipe</h3>
+            <p>Entre em <a href="#contato">contato</a> e conte as necessidades da sua instituição.</p>
+          </li>
+          <li>
+            <h3>Teste por 60 dias, se quiser</h3>
+            <p>Peça à equipe o código da <a href="#experimentacao">hospedagem de experimentação</a> e verifique as condições do serviço.</p>
+          </li>
+          <li>
+            <h3>Contrate a hospedagem definitiva</h3>
+            <p>A instituição escolhe e paga o serviço onde o sistema vai ficar. Veja a seção <a href="#hospedagem">Hospedagem</a>.</p>
+          </li>
+          <li>
+            <h3>Comece a usar o sistema</h3>
+            <p>Com o WeGIA instalado, a equipe da instituição passa a usar os módulos no dia a dia.</p>
+          </li>
+          <li>
+            <h3>Formalize a parceria com o Cefet/RJ</h3>
+            <p>
+              Para contar com estagiários, a instituição preenche o cadastro de contato
+              (razão social, CNPJ, área de atuação, endereço e responsável pelos estagiários),
+              assina o convênio e, para cada estagiário, contrata o seguro contra acidentes pessoais e assina o TCE.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 14. Perguntas frequentes -->
+    <section id="perguntas" class="secao secao-clara" aria-labelledby="titulo-perguntas">
+      <div class="container estreito">
+        <h2 id="titulo-perguntas">Perguntas frequentes</h2>
+
+        <details>
+          <summary>Qual a diferença entre WeGIA Software e WeGIA Projeto?</summary>
+          <p>O WeGIA Software é o sistema que a instituição usa. O WeGIA Projeto é a iniciativa do Cefet/RJ que cria o sistema e organiza a parceria com estagiários.</p>
+        </details>
+
+        <details>
+          <summary>A instituição paga para usar o WeGIA?</summary>
+          <p>Não há compra de licença, porque o WeGIA é software livre. Os custos da instituição são a hospedagem definitiva e, na parceria com estágio, o seguro contra acidentes pessoais dos estagiários.</p>
+        </details>
+
+        <details>
+          <summary>A equipe hospeda o sistema para sempre?</summary>
+          <p>Não. A hospedagem definitiva é responsabilidade da instituição. É possível ter hospedagem gratuita por 60 dias, apenas como período de experimentação.</p>
+        </details>
+
+        <details>
+          <summary>Preciso pagar os estagiários?</summary>
+          <p>Não. Os estagiários do WeGIA fazem estágio obrigatório. A instituição não paga bolsa nem paga pelo trabalho. Paga apenas o seguro contra acidentes pessoais.</p>
+        </details>
+
+        <details>
+          <summary>Quantos estagiários a instituição vai receber?</summary>
+          <p>Não há um número garantido. A quantidade de estagiários e os prazos de atendimento dependem de cada caso.</p>
+        </details>
+
+        <details>
+          <summary>O estágio cria vínculo de emprego?</summary>
+          <p>Não, desde que as regras da Lei do Estágio (Lei 11.788/2008) sejam cumpridas.</p>
+        </details>
+
+        <details>
+          <summary>Quanto tempo dura a parceria?</summary>
+          <p>O convênio vale por 5 anos e pode ser encerrado por qualquer parte com aviso por escrito de 30 dias. Cada Termo de Compromisso de Estágio dura de 1 semestre letivo até 2 anos.</p>
+        </details>
+
+        <details>
+          <summary>Posso testar antes de decidir?</summary>
+          <p>Sim. Você pode explorar a <a href="#demonstracao">demonstração</a> e pedir à equipe a <a href="#experimentacao">hospedagem de experimentação</a> por 60 dias.</p>
+        </details>
+
+        <details>
+          <summary>Que dados da instituição são pedidos no cadastro?</summary>
+          <p>O cadastro de contato do convênio pede razão social, CNPJ, área de atuação, endereço e o responsável pelos estagiários.</p>
+        </details>
+
+        <details>
+          <summary>Qual é a licença do WeGIA?</summary>
+          <p>A licença oficial ainda está sendo definida pela equipe. Esta resposta será atualizada.</p>
+          <p class="pendente"><span class="pendente-rotulo">Informação a confirmar</span></p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 15. Contato -->
+    <section id="contato" class="secao secao-destaque" aria-labelledby="titulo-contato">
+      <div class="container estreito">
+        <h2 id="titulo-contato">Contato</h2>
+        <p>Leu tudo e quer conversar? Fale com a equipe do WeGIA.</p>
+        <!-- TODO: confirmar os canais oficiais de contato. O WhatsApp abaixo vem do botão "Fale conosco" do site atual (www.wegia.org) e o contato acadêmico vem do README do repositório. -->
+        <p class="pendente"><span class="pendente-rotulo">Informação a confirmar</span> Os canais oficiais de contato ainda serão confirmados pela equipe.</p>
+        <ul class="lista-contato">
+          <li>
+            <a class="botao" role="button" href="https://api.whatsapp.com/send?phone=5522981303160&amp;text=Quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20software%20WeGIA."><span class="mdi mdi-whatsapp" aria-hidden="true"></span> Fale conosco pelo WhatsApp</a>
+          </li>
+          <li>
+            <a class="botao secundario" role="button" href="https://bsi.cefet-rj.br/~lazarin/"><span class="mdi mdi-account-school" aria-hidden="true"></span> Prof. Nilson Lazarin (contato citado no repositório)</a>
+          </li>
+          <li>
+            <a class="botao secundario" role="button" href="https://github.com/LabRedesCefetRJ/WeGIA"><span class="mdi mdi-github" aria-hidden="true"></span> Código do sistema no GitHub</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape-grade">
+        <div>
+          <a class="marca" href="#inicio">
+            <img src="assets/img/logo-wegia.png" alt="" width="40" height="40">
+            <span>WeGIA</span>
+          </a>
+          <p>Web Gerenciador para Instituições Assistenciais.</p>
+          <p>Um projeto de Extensão Universitária do Cefet/RJ.</p>
+        </div>
+        <nav aria-labelledby="rodape-navegue">
+          <h2 id="rodape-navegue">Navegue</h2>
+          <ul>
+            <li><a href="#software">WeGIA Software</a></li>
+            <li><a href="#projeto">WeGIA Projeto</a></li>
+            <li><a href="#parceria">Parceria com o Cefet/RJ</a></li>
+            <li><a href="#adesao">Como aderir</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Links úteis</h2>
+          <ul>
+            <li><a href="https://demo.wegia.org/">Demonstração do sistema</a></li>
+            <li><a href="https://www.youtube.com/playlist?list=PLvRT7K1j00AM7kUT9Lha5r-reSMvgbpt1">Vídeos no YouTube</a></li>
+            <li><a href="https://doi.org/10.5753/latinoware.2024.245668">Artigo sobre o WeGIA</a></li>
+            <li><a href="https://github.com/LabRedesCefetRJ/WeGIA">Código no GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape-base">
+        <p><a href="#inicio">Voltar ao início</a></p>
+        <p>Foto do topo: RonaldCandonga, no <a href="https://pixabay.com/photos/job-5382501/">Pixabay</a>.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

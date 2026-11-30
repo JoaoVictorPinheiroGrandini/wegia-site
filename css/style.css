@@ -1,0 +1,1513 @@
+/*
+ * WeGIA – site institucional
+ * Personalização sobre o Pico CSS 2.0.6 (o arquivo do framework não é editado).
+ *
+ * Mobile first: o CSS base vale a partir de 320px; as ampliações usam apenas
+ * media queries min-width (48rem = tablet, 64rem = computador).
+ *
+ * Organização:
+ *  1. Variáveis (design tokens)   6. Componentes (cartões, botões, avisos…)
+ *  2. Ajustes do Pico             7. Tabelas empilhadas
+ *  3. Base e acessibilidade       8. Etapas, perguntas, contato, rodapé
+ *  4. Topo e menu                 9. Tablet (min-width: 48rem)
+ *  5. Seções e abertura          10. Computador (min-width: 64rem)
+ */
+
+/* ---------- 1. Variáveis (design tokens) ---------- */
+:root {
+  /* Cores da identidade, tiradas do logo e do site atual (www.wegia.org) */
+  --cor-logo-azul: #4c96d7;     /* azul do logo: só em ícones e detalhes, nunca em texto */
+  --cor-logo-vermelho: #d01818; /* vermelho do logo: só em detalhes */
+  --cor-azul: #2b74b5;          /* textos e botões: 4,9:1 sobre branco (AA) */
+  --cor-azul-escuro: #17476f;   /* títulos: 9,6:1 sobre branco */
+  --cor-azul-noite: #10324f;
+  --cor-azul-fundo: #e8f2fb;
+  --cor-vermelho: #b81a1f;      /* 6,5:1 sobre branco (AA) */
+  --cor-vermelho-fundo: #fdf1f1;
+  --cor-texto: #27313b;
+  --cor-texto-suave: #4a5563;   /* 7,4:1 sobre branco */
+  --cor-fundo: #f5fafd;         /* azul bem claro, como o site atual */
+  --cor-superficie: #ffffff;
+  --cor-borda: #dbe5ee;
+  --cor-aviso-fundo: #fff6e5;
+  --cor-aviso-borda: #c27a00;
+  --cor-aviso-icone: #8a5300;
+  --cor-pendente-fundo: #f1f3f5;
+  --cor-pendente-texto: #3e4650;
+  --cor-foco: #b45309;
+  --cor-heroi-camada: rgba(13, 30, 46, 0.68);
+  --cor-heroi-faixa: rgba(43, 116, 181, 0.85);
+
+  /* Espaçamento (escala de 4px) */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 1rem;
+  --esp-4: 1.5rem;
+  --esp-5: 2.5rem;
+  --esp-6: 4rem;
+  --esp-secao: clamp(2.5rem, 1.75rem + 2.5vw, 4rem);
+
+  /* Tipografia */
+  --fonte-base: "Roboto", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --fonte-titulo: "Playfair Display", Georgia, "Times New Roman", serif;
+  --fonte-icone: "Material Design Icons";
+  --tam-pequeno: 0.875rem;
+  --tam-destaque: 1.0625rem;
+  --tam-h1: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --tam-h2: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --tam-h3: 1.0625rem;
+  --altura-linha: 1.65;
+  --medida: 68ch;               /* largura máxima confortável de leitura */
+
+  /* Formas e efeitos */
+  --toque-min: 2.75rem;         /* 44px */
+  --raio-p: 0.5rem;
+  --raio: 0.875rem;
+  --raio-pilula: 999px;
+  --sombra-1: 0 1px 2px rgba(16, 50, 79, 0.06), 0 1px 3px rgba(16, 50, 79, 0.08);
+  --sombra-2: 0 4px 12px rgba(16, 50, 79, 0.08), 0 2px 4px rgba(16, 50, 79, 0.06);
+  --sombra-3: 0 12px 28px rgba(16, 50, 79, 0.14), 0 4px 8px rgba(16, 50, 79, 0.06);
+  --transicao: 180ms ease;
+  --altura-topo: 4.5rem;
+}
+
+/* ---------- 2. Ajustes do Pico (tema claro fixo) ---------- */
+:root:not([data-theme=dark]),
+[data-theme=light] {
+  --pico-font-family: var(--fonte-base);
+  --pico-line-height: var(--altura-linha);
+  --pico-background-color: var(--cor-fundo);
+  --pico-color: var(--cor-texto);
+  --pico-muted-color: var(--cor-texto-suave);
+  --pico-h1-color: var(--cor-azul-escuro);
+  --pico-h2-color: var(--cor-azul-escuro);
+  --pico-h3-color: var(--cor-texto);
+  --pico-primary: var(--cor-azul);
+  --pico-primary-background: var(--cor-azul);
+  --pico-primary-border: var(--cor-azul);
+  --pico-primary-hover: var(--cor-azul-escuro);
+  --pico-primary-hover-background: var(--cor-azul-escuro);
+  --pico-primary-hover-border: var(--cor-azul-escuro);
+  --pico-primary-underline: rgba(43, 116, 181, 0.45);
+  --pico-primary-focus: rgba(180, 83, 9, 0.35);
+  --pico-primary-inverse: #ffffff;
+  --pico-border-radius: var(--raio-p);
+}
+
+/* O Pico aumenta a fonte até 125% em telas grandes; aqui o aumento é mais contido */
+:root {
+  --pico-font-size: 100%;
+}
+
+/* ---------- 3. Base e acessibilidade ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+body {
+  overflow-wrap: break-word;
+  background-color: var(--cor-fundo);
+  -webkit-font-smoothing: antialiased;
+}
+
+body > header,
+body > main,
+body > footer {
+  padding: 0;
+}
+
+img,
+iframe {
+  max-width: 100%;
+}
+
+h1,
+h2,
+.titulo-resumo {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--tam-h2);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: var(--tam-h3);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+a {
+  overflow-wrap: anywhere;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: color var(--transicao), background-color var(--transicao), border-color var(--transicao), box-shadow var(--transicao), transform var(--transicao);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+ul li::marker {
+  color: var(--cor-logo-azul);
+}
+
+/* Foco sempre visível e com bom contraste */
+:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+[role=button]:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Link "Pular para o conteúdo": aparece ao receber foco pelo teclado */
+.pular-link {
+  position: absolute;
+  top: -10rem;
+  left: var(--esp-3);
+  z-index: 100;
+  padding: var(--esp-3);
+  background: var(--cor-azul-escuro);
+  color: #ffffff;
+  border-radius: var(--raio-p);
+  text-decoration: none;
+}
+
+.pular-link:focus {
+  top: var(--esp-2);
+  color: #ffffff;
+}
+
+/* Utilitários de texto */
+.destaque {
+  max-width: var(--medida);
+  font-size: var(--tam-destaque);
+  color: var(--cor-texto);
+}
+
+.pequeno {
+  font-size: var(--tam-pequeno);
+  color: var(--cor-texto-suave);
+}
+
+.estreito {
+  max-width: 50rem;
+}
+
+.centro {
+  text-align: center;
+}
+
+.centro p {
+  margin-inline: auto;
+}
+
+.sobretitulo,
+.etiqueta {
+  display: inline-block;
+  margin-bottom: var(--esp-3);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Etiqueta em formato de pílula */
+.etiqueta {
+  padding: var(--esp-1) 0.75rem;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-azul-fundo);
+  color: var(--cor-azul-escuro);
+}
+
+/* ---------- 4. Topo e menu ---------- */
+.topo {
+  position: relative;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.topo-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2);
+  padding-block: var(--esp-2);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--toque-min);
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor-azul-escuro);
+  text-decoration: none;
+}
+
+.marca:hover {
+  color: var(--cor-azul-escuro);
+}
+
+.marca img {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Menu recolhível (celular e tablet): <details>/<summary> */
+.menu-movel {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.menu-movel > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--toque-min);
+  padding: var(--esp-2) var(--esp-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-superficie);
+  color: var(--cor-azul-escuro);
+  font-weight: 500;
+  line-height: 1;
+  list-style: none;
+}
+
+.menu-movel > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Troca a seta do Pico por um ícone de menu (≡) e de fechar (×) */
+.menu-movel > summary::after {
+  display: none;
+}
+
+.menu-movel > summary::before {
+  content: "\F035C";
+  font-family: var(--fonte-icone);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.menu-movel[open] > summary::before {
+  content: "\F0156";
+}
+
+.menu-movel > summary:hover {
+  border-color: var(--cor-azul);
+}
+
+.menu-movel[open] {
+  flex-basis: 100%;
+  order: 3;
+}
+
+.menu-movel[open] > summary {
+  margin-bottom: var(--esp-2);
+  background: var(--cor-azul-fundo);
+  border-color: var(--cor-azul-fundo);
+}
+
+.menu-movel nav,
+.menu-movel nav ul {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-movel nav ul {
+  padding-bottom: var(--esp-2);
+}
+
+.menu-movel nav li {
+  display: block;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-movel nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--toque-min);
+  margin: 0;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--raio-p);
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+.menu-movel nav a:hover {
+  background: var(--cor-azul-fundo);
+  color: var(--cor-azul-escuro);
+}
+
+/* Menu de telas largas: escondido no celular */
+.menu-largo {
+  display: none;
+}
+
+/* ---------- 5. Seções e abertura ---------- */
+.secao {
+  margin: 0;
+  padding-block: var(--esp-secao);
+  scroll-margin-top: var(--esp-3);
+}
+
+.secao h2 {
+  margin-bottom: var(--esp-4);
+  text-align: center;
+}
+
+/* Traço de destaque abaixo de cada título de seção */
+.secao h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 0.25rem;
+  margin-top: 0.75rem;
+  border-radius: var(--raio-pilula);
+  margin-inline: auto;
+  background: var(--cor-logo-azul);
+}
+
+/*
+ * Centralização horizontal: título e etiqueta no centro; textos, listas e avisos
+ * numa coluna de leitura centralizada (texto alinhado à esquerda dentro dela).
+ * Grades, cartões e tabelas continuam ocupando a largura toda.
+ */
+.secao > .container > .etiqueta {
+  display: table;
+  margin-inline: auto;
+}
+
+.secao > .container > p,
+.secao > .container > h3,
+.secao > .container > ul:not(.destaques):not(.grade-modulos):not(.lista-contato),
+.secao > .container > ol:not(.etapas),
+.secao > .container > .aviso-importante,
+.resumo-area > p {
+  max-width: var(--medida);
+  margin-inline: auto;
+}
+
+.caixa-beneficio {
+  max-width: calc(var(--medida) + 4rem);
+  margin-inline: auto;
+}
+
+.secao h3 {
+  margin-top: var(--esp-4);
+  margin-bottom: var(--esp-3);
+  color: var(--cor-azul-escuro);
+}
+
+.secao-clara {
+  background: var(--cor-superficie);
+}
+
+.secao-destaque {
+  background: var(--cor-azul-fundo);
+}
+
+/* Seções do Software (azul) e do Projeto (vermelho) */
+.secao-software {
+  background: linear-gradient(180deg, var(--cor-azul-fundo) 0%, var(--cor-fundo) 100%);
+}
+
+.secao-projeto {
+  background: linear-gradient(180deg, var(--cor-vermelho-fundo) 0%, var(--cor-superficie) 100%);
+}
+
+.secao-projeto .etiqueta {
+  background: #fadede;
+  color: #8f1418;
+}
+
+.secao-projeto h2 {
+  color: var(--cor-vermelho);
+}
+
+.secao-projeto h2::after {
+  background: var(--cor-logo-vermelho);
+}
+
+.secao-projeto a:not([role=button]) {
+  color: var(--cor-vermelho);
+}
+
+/* Abertura: foto com camada escura e texto branco, como o site atual */
+.abertura {
+  margin: 0;
+  scroll-margin-top: var(--esp-3);
+}
+
+.heroi {
+  background-color: var(--cor-azul-noite); /* aparece enquanto a foto carrega */
+  background-image: linear-gradient(var(--cor-heroi-camada), var(--cor-heroi-camada)), url("../assets/img/heroi-equipe.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+}
+
+.heroi-conteudo {
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  text-align: center;
+}
+
+.heroi .sobretitulo {
+  padding: var(--esp-1) 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--raio-pilula);
+  color: #ffffff;
+}
+
+.heroi h1 {
+  max-width: 20ch;
+  margin-inline: auto;
+  margin-bottom: var(--esp-4);
+  font-size: var(--tam-h1);
+  line-height: 1.12;
+  color: #ffffff;
+}
+
+.heroi-texto {
+  max-width: 40rem;
+  margin-inline: auto;
+  margin-bottom: var(--esp-4);
+  font-size: var(--tam-destaque);
+  color: #ffffff;
+}
+
+/* Faixa azul semitransparente com os botões, como no site atual */
+.heroi-botoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0.625rem;
+  border-radius: calc(var(--raio-pilula));
+  background: var(--cor-heroi-faixa);
+}
+
+.heroi :focus-visible,
+.chamada :focus-visible,
+.rodape :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Resumo logo abaixo da foto */
+.resumo-area {
+  padding-block: var(--esp-secao);
+}
+
+.titulo-resumo {
+  margin-top: var(--esp-4);
+  margin-bottom: var(--esp-4);
+  font-size: var(--tam-h2);
+  color: var(--cor-azul-escuro);
+  text-align: center;
+}
+
+/* ---------- 6. Componentes ---------- */
+
+/* Cartões WeGIA Software x WeGIA Projeto: visuais distintos */
+.resumo-duplo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-4);
+}
+
+.cartao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--esp-4);
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-2);
+}
+
+.cartao::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.375rem;
+}
+
+.cartao h3 {
+  margin: 0 0 var(--esp-2);
+  font-family: var(--fonte-titulo);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.cartao p:last-of-type {
+  flex-grow: 1;
+}
+
+.cartao-software::before {
+  background: var(--cor-logo-azul);
+}
+
+.cartao-software h3 {
+  color: var(--cor-azul-escuro);
+}
+
+.cartao-projeto::before {
+  background: var(--cor-logo-vermelho);
+}
+
+.cartao-projeto .etiqueta {
+  background: #fadede;
+  color: #8f1418;
+}
+
+.cartao-projeto h3,
+.cartao-projeto .botao-texto {
+  color: var(--cor-vermelho);
+}
+
+/* Link com seta (→) */
+.botao-texto {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  align-self: flex-start;
+  min-height: var(--toque-min);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.botao-texto::after {
+  content: "\F0054";
+  font-family: var(--fonte-icone);
+  transition: transform var(--transicao);
+}
+
+.botao-texto:hover {
+  text-decoration: underline;
+}
+
+.botao-texto:hover::after {
+  transform: translateX(0.25rem);
+}
+
+/* Ícone em círculo azul (estilo dos recursos do site atual) */
+.icone-redondo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: var(--esp-3);
+  border-radius: 50%;
+  background: var(--cor-logo-azul);
+  box-shadow: 0 6px 14px rgba(76, 150, 215, 0.35);
+  color: #ffffff;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+/* Lista de benefícios com ícone de confirmação */
+.lista-beneficios {
+  padding: 0;
+}
+
+.lista-beneficios li {
+  position: relative;
+  margin-bottom: var(--esp-3);
+  padding-left: 2rem;
+  list-style: none;
+}
+
+.lista-beneficios li::before {
+  content: "\F05E0";
+  position: absolute;
+  top: 0.05em;
+  left: 0;
+  font-family: var(--fonte-icone);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--cor-logo-azul);
+}
+
+/* Destaques Moderno / Ativo / Seguro */
+.destaques {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-4);
+  margin: var(--esp-4) 0 0;
+  padding: 0;
+  text-align: center;
+}
+
+.destaques li {
+  margin: 0;
+  padding: var(--esp-4);
+  list-style: none;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+}
+
+.destaques h3 {
+  margin: 0 0 var(--esp-2);
+}
+
+.destaques p {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+/* Módulos do sistema */
+.grade-modulos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-3);
+  margin: var(--esp-4) 0;
+  padding: 0;
+}
+
+.grade-modulos .modulo {
+  margin: 0;
+  padding: var(--esp-4);
+  list-style: none;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-1);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.grade-modulos .modulo:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-3);
+}
+
+.modulo h3 {
+  margin: 0 0 var(--esp-1);
+  font-size: 1.125rem;
+}
+
+.modulo p {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+/* Tela do sistema no celular */
+.software-tela {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-4);
+  align-items: center;
+  margin-block: var(--esp-4);
+  padding: var(--esp-4);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-1);
+}
+
+.software-tela figure {
+  margin: 0;
+  text-align: center;
+}
+
+.software-tela img {
+  width: 100%;
+  max-width: 11rem;
+  height: auto;
+  border: 0.375rem solid var(--cor-texto);
+  border-radius: 1.5rem;
+  box-shadow: var(--sombra-3);
+}
+
+.software-tela figcaption {
+  margin-top: var(--esp-3);
+  font-size: var(--tam-pequeno);
+  color: var(--cor-texto-suave);
+}
+
+.software-tela h3 {
+  margin-top: 0;
+}
+
+.duas-colunas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-4);
+}
+
+.duas-colunas > div {
+  padding: var(--esp-4);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-1);
+}
+
+.duas-colunas h3 {
+  margin-top: 0;
+}
+
+.duas-colunas ul {
+  margin: 0;
+}
+
+/* Vídeo responsivo 16:9 */
+.video-moldura {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: var(--esp-3);
+  overflow: hidden;
+  border-radius: var(--raio);
+  background: #000000;
+  box-shadow: var(--sombra-3);
+}
+
+.video-moldura iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.links-alternativos {
+  font-size: var(--tam-pequeno);
+  color: var(--cor-texto-suave);
+}
+
+/* Botões (links com aparência de botão) */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: var(--toque-min);
+  padding: 0.625rem var(--esp-4);
+  border-radius: var(--raio-pilula);
+  font-weight: 500;
+  text-align: center;
+  box-shadow: var(--sombra-1);
+}
+
+.botao:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--sombra-2);
+}
+
+.botao .mdi {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.botao.secundario {
+  background: var(--cor-superficie);
+  color: var(--cor-azul-escuro);
+  border: 1px solid var(--cor-borda);
+}
+
+.botao.secundario:hover {
+  border-color: var(--cor-azul);
+  color: var(--cor-azul-escuro);
+}
+
+/* Botão branco com texto azul (sobre fundos azuis ou escuros) */
+.botao.botao-claro {
+  background: #ffffff;
+  border: 2px solid #ffffff;
+  color: var(--cor-azul-escuro);
+}
+
+.botao.botao-claro:hover {
+  background: var(--cor-azul-fundo);
+  border-color: var(--cor-azul-fundo);
+  color: var(--cor-azul-noite);
+}
+
+/* Botão só com contorno branco (sobre fundos azuis ou escuros) */
+.botao.botao-contorno {
+  background: transparent;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.botao.botao-contorno:hover {
+  background: #ffffff;
+  color: var(--cor-azul-escuro);
+}
+
+/* Caixa do benefício principal da parceria */
+.caixa-beneficio {
+  position: relative;
+  margin-block: var(--esp-4);
+  padding: var(--esp-4);
+  border: 1px solid #c9def1;
+  border-radius: var(--raio);
+  background: var(--cor-azul-fundo);
+}
+
+.caixa-beneficio h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-top: 0;
+}
+
+.caixa-beneficio h3::before {
+  content: "\F15A1";
+  font-family: var(--fonte-icone);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--cor-azul);
+}
+
+.caixa-beneficio p {
+  max-width: var(--medida);
+}
+
+.caixa-beneficio p:last-child {
+  margin-bottom: 0;
+}
+
+/* Avisos importantes, com ícone de alerta */
+.aviso-importante {
+  position: relative;
+  max-width: var(--medida);
+  margin-block: var(--esp-4);
+  padding: var(--esp-3) var(--esp-4) var(--esp-3) 3.25rem;
+  border: 1px solid #f0d7a8;
+  border-radius: var(--raio);
+  background: var(--cor-aviso-fundo);
+}
+
+.aviso-importante::before {
+  content: "\F05D6";
+  position: absolute;
+  top: var(--esp-3);
+  left: var(--esp-3);
+  font-family: var(--fonte-icone);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--cor-aviso-icone);
+}
+
+.aviso-importante p:last-child,
+.aviso-importante ul:last-child {
+  margin-bottom: 0;
+}
+
+/* Aviso discreto "Informação a confirmar", com ícone de relógio */
+.pendente {
+  max-width: var(--medida);
+  margin-block: var(--esp-3);
+  font-size: var(--tam-pequeno);
+  color: var(--cor-pendente-texto);
+}
+
+.centro .pendente {
+  margin-inline: auto;
+}
+
+.pendente-rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  margin-inline-end: var(--esp-2);
+  padding: 0.125rem 0.625rem;
+  border: 1px dashed #8a939d;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-pendente-fundo);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pendente-rotulo::before {
+  content: "\F0150";
+  font-family: var(--fonte-icone);
+}
+
+/* Chamada "Fale conosco", como no site atual */
+.chamada {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+  padding: var(--esp-4);
+  border-radius: var(--raio);
+  background: linear-gradient(135deg, var(--cor-azul) 0%, var(--cor-azul-escuro) 100%);
+  box-shadow: var(--sombra-2);
+  color: #ffffff;
+}
+
+.chamada p {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+/* ---------- 7. Tabelas: blocos empilhados no celular ---------- */
+.tabela-empilhada {
+  width: 100%;
+  margin-bottom: var(--esp-4);
+}
+
+.tabela-empilhada caption {
+  margin-bottom: var(--esp-3);
+  text-align: left;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}
+
+.tabela-empilhada,
+.tabela-empilhada tbody,
+.tabela-empilhada tr,
+.tabela-empilhada th,
+.tabela-empilhada td {
+  display: block;
+}
+
+/* Cabeçalho fica disponível para leitores de tela, mas oculto visualmente no celular */
+.tabela-empilhada thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tabela-empilhada tr {
+  margin-bottom: var(--esp-3);
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-1);
+}
+
+.tabela-empilhada th,
+.tabela-empilhada td {
+  background: transparent;
+}
+
+.tabela-empilhada tbody th {
+  padding: 0.75rem var(--esp-3);
+  border: 0;
+  background: var(--cor-azul-fundo);
+  color: var(--cor-azul-escuro);
+  font-weight: 600;
+}
+
+.tabela-empilhada td {
+  padding: 0.75rem var(--esp-3);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela-empilhada td:last-child {
+  border-bottom: 0;
+}
+
+.tabela-empilhada td::before {
+  content: attr(data-rotulo);
+  display: block;
+  margin-bottom: 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- 8. Etapas, perguntas, contato e rodapé ---------- */
+
+/* Etapas numeradas em linha do tempo */
+.etapas {
+  counter-reset: etapa;
+  margin: var(--esp-4) 0 0;
+  padding: 0;
+}
+
+.etapas li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 var(--esp-4) 3.25rem;
+  list-style: none;
+  counter-increment: etapa;
+}
+
+/* Número da etapa */
+.etapas li::before {
+  content: counter(etapa);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--cor-azul);
+  box-shadow: 0 0 0 0.375rem var(--cor-fundo);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Linha que liga as etapas */
+.etapas li::after {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  bottom: 0;
+  left: 0.9375rem;
+  width: 0.125rem;
+  background: #c9def1;
+}
+
+.etapas li:last-child {
+  padding-bottom: 0;
+}
+
+.etapas li:last-child::after {
+  display: none;
+}
+
+.etapas h3 {
+  margin: 0.4rem 0 var(--esp-1);
+  font-size: 1.125rem;
+}
+
+.etapas p {
+  max-width: var(--medida);
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+/* Perguntas frequentes: sanfona com + e − */
+#perguntas details {
+  margin-bottom: 0.75rem;
+  padding: 0 var(--esp-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+#perguntas details:hover {
+  border-color: #b9cfe2;
+}
+
+#perguntas details[open] {
+  background: var(--cor-superficie);
+  border-color: #b9cfe2;
+  box-shadow: var(--sombra-2);
+}
+
+#perguntas details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  min-height: var(--toque-min);
+  margin: 0;
+  padding-block: var(--esp-3);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--cor-texto);
+  list-style: none;
+}
+
+#perguntas details > summary::-webkit-details-marker {
+  display: none;
+}
+
+#perguntas details > summary::after,
+#perguntas details[open] > summary::after {
+  content: "\F0415";
+  float: none;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--cor-azul-fundo);
+  background-image: none;
+  color: var(--cor-azul);
+  font-family: var(--fonte-icone);
+  font-size: 1.25rem;
+  line-height: 1;
+  transform: none;
+}
+
+#perguntas details[open] > summary::after {
+  content: "\F0374";
+  background: var(--cor-azul);
+  color: #ffffff;
+}
+
+#perguntas details[open] > summary {
+  color: var(--cor-azul-escuro);
+}
+
+#perguntas details > p {
+  max-width: var(--medida);
+  padding-bottom: var(--esp-3);
+  color: var(--cor-texto-suave);
+}
+
+/* Contato */
+.lista-contato {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: var(--esp-4);
+  padding: 0;
+}
+
+.lista-contato li {
+  margin: 0;
+  list-style: none;
+}
+
+.lista-contato .botao {
+  width: 100%;
+}
+
+/* Rodapé */
+.rodape {
+  padding-block: var(--esp-5) var(--esp-4);
+  background: var(--cor-azul-noite);
+  color: #dce8f3;
+}
+
+.rodape-grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-5);
+}
+
+.rodape .marca {
+  margin-bottom: var(--esp-3);
+  color: #ffffff;
+}
+
+.rodape .marca img {
+  padding: 0.25rem;
+  border-radius: var(--raio-p);
+  background: #ffffff;
+}
+
+.rodape h2 {
+  margin-bottom: var(--esp-3);
+  font-family: var(--fonte-base);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.rodape p {
+  max-width: 36ch;
+  margin-bottom: var(--esp-2);
+  color: #dce8f3;
+}
+
+.rodape ul {
+  margin: 0;
+  padding: 0;
+}
+
+.rodape li {
+  margin: 0;
+  list-style: none;
+}
+
+.rodape a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque-min);
+  color: #ffffff;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+
+.rodape a:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
+.rodape-base {
+  margin-top: var(--esp-5);
+  padding-top: var(--esp-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.rodape-base p {
+  max-width: none;
+  font-size: var(--tam-pequeno);
+}
+
+/* ---------- 9. Tablet: a partir de 48rem (768px) ---------- */
+@media (min-width: 48rem) {
+  .heroi-botoes {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .resumo-duplo,
+  .duas-colunas {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .destaques {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grade-modulos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .software-tela {
+    grid-template-columns: minmax(12rem, 1fr) 2fr;
+    padding: var(--esp-4);
+  }
+
+  .chamada {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--esp-4) var(--esp-5);
+  }
+
+  .lista-contato {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .lista-contato .botao {
+    width: auto;
+  }
+
+  .rodape-grade {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+
+  /* Tabelas voltam a ser tabelas, com as colunas lado a lado */
+  .tabela-empilhada {
+    display: table;
+    overflow: hidden;
+    border: 1px solid var(--cor-borda);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--raio);
+    background: var(--cor-superficie);
+    box-shadow: var(--sombra-1);
+  }
+
+  .tabela-empilhada caption {
+    display: table-caption;
+  }
+
+  .tabela-empilhada thead {
+    position: static;
+    display: table-header-group;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .tabela-empilhada tbody {
+    display: table-row-group;
+  }
+
+  .tabela-empilhada tr {
+    display: table-row;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .tabela-empilhada th,
+  .tabela-empilhada td {
+    display: table-cell;
+    padding: var(--esp-3) var(--esp-4);
+    vertical-align: top;
+    border-bottom: 1px solid var(--cor-borda);
+  }
+
+  .tabela-empilhada td:last-child {
+    border-bottom: 1px solid var(--cor-borda);
+  }
+
+  .tabela-empilhada tbody tr:last-child th,
+  .tabela-empilhada tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .tabela-empilhada tbody tr:nth-child(even) td {
+    background: #fafcfe;
+  }
+
+  .tabela-empilhada thead th {
+    background: var(--cor-azul-escuro);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .tabela-empilhada tbody th {
+    width: 22%;
+    border-bottom: 1px solid var(--cor-borda);
+  }
+
+  .tabela-empilhada td::before {
+    content: none;
+  }
+
+  /* Etapas em grade de 2 colunas, sem a linha vertical */
+  .etapas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--esp-4);
+  }
+
+  .etapas li {
+    padding: var(--esp-4);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-superficie);
+    box-shadow: var(--sombra-1);
+  }
+
+  .etapas li:last-child {
+    padding-bottom: var(--esp-4);
+  }
+
+  .etapas li::before {
+    position: static;
+    margin-bottom: var(--esp-3);
+    box-shadow: none;
+  }
+
+  .etapas li::after {
+    display: none;
+  }
+
+  .etapas h3 {
+    margin-top: 0;
+  }
+}
+
+/* ---------- 10. Computador: a partir de 64rem (1024px) ---------- */
+@media (min-width: 64rem) {
+  /* Topo fixo só em telas largas, para não cobrir o conteúdo no celular */
+  .topo {
+    position: sticky;
+    top: 0;
+    backdrop-filter: saturate(1.4) blur(8px);
+  }
+
+  .secao,
+  .abertura {
+    scroll-margin-top: var(--altura-topo);
+  }
+
+  .menu-movel {
+    display: none;
+  }
+
+  .menu-largo {
+    display: block;
+  }
+
+  .menu-largo ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu-largo li {
+    padding: 0;
+    list-style: none;
+  }
+
+  .menu-largo a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--toque-min);
+    margin: 0;
+    padding: var(--esp-1) 0.625rem;
+    border-radius: var(--raio-pilula);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--cor-texto);
+    text-decoration: none;
+  }
+
+  .menu-largo a:hover {
+    background: var(--cor-azul-fundo);
+    color: var(--cor-azul-escuro);
+  }
+
+  .grade-modulos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .etapas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
