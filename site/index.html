@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeGIA – Web Gerenciador para Instituições Assistenciais</title>
+  <meta name="description" content="O WeGIA é um software livre da UFCI/RJ para ajudar ONGs na gestão, no controle e na transparência. Conheça o sistema, a parceria com estágio e como começar.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="WeGIA">
+  <meta property="og:title" content="WeGIA – Web Gerenciador para Instituições Assistenciais">
+  <meta property="og:description" content="Software livre da UFCI/RJ para a gestão de instituições do terceiro setor. Conheça o sistema, a parceria e como começar.">
+  <!-- TODO: definir og:url com o endereço final de publicação (GitHub Pages ou domínio próprio). -->
+  <!-- TODO: criar assets/img/og-wegia.png (1200x630) e incluir <meta property="og:image">. -->
+  <link rel="icon" href="assets/img/logo-wegia.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <div class="container">
+      <a class="marca" href="#apresentacao">
+        <img src="assets/img/logo-wegia.png" alt="" width="48" height="36">
+        WeGIA
+      </a>
+
+      <nav class="menu-celular" aria-label="Menu principal">
+        <details>
+          <summary aria-label="Abrir menu"><span class="menu-icone" aria-hidden="true"><span></span></span><span class="menu-texto">Menu</span></summary>
+          <ol>
+            <li><a href="#o-que-e">O que é o WeGIA</a></li>
+            <li><a href="#por-que">Para quem é</a></li>
+            <li><a href="#instituicoes">Quem usa</a></li>
+            <li><a href="#software">O que o sistema faz</a></li>
+            <li><a href="#demonstracao">Demonstração</a></li>
+            <li><a href="#como-adotar">Como implantar</a></li>
+            <li><a href="#adesao">Processo de adesão</a></li>
+            <li><a href="#perguntas">Perguntas frequentes</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ol>
+        </details>
+      </nav>
+
+      <nav class="menu-amplo" aria-label="Menu principal">
+        <ul>
+          <li><a href="#o-que-e">O que é</a></li>
+          <li><a href="#software">Funcionalidades</a></li>
+          <li><a href="#como-adotar">Como implantar</a></li>
+          <li><a href="#adesao">Adesão</a></li>
+          <li><a href="#perguntas">Dúvidas</a></li>
+          <li><a class="botao" href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- 1. Apresentação -->
+    <section id="apresentacao" class="apresentacao" aria-labelledby="titulo-apresentacao">
+      <div class="container">
+        <div class="hero-grade">
+          <div class="hero-texto">
+            <h1 id="titulo-apresentacao">Menos tempo com papelada. Mais tempo para quem precisa de você.</h1>
+            <p class="destaque">O Web Gerenciador para Instituições Assistenciais (WeGIA) organiza cadastros, doações e estoque da sua instituição em um só lugar. É software livre e feito para o terceiro setor.</p>
+            <div class="botoes">
+              <a class="botao" href="#demonstracao">Ver a demonstração</a>
+              <a class="botao botao-secundario" href="#contato">Falar com a equipe</a>
+            </div>
+          </div>
+          <div class="hero-print">
+            <img src="assets/img/prints/00_inicio.png" alt="Tela inicial do WeGIA, com o menu lateral e os atalhos para os módulos Pessoas, Pet, Material e Patrimônio, Memorando, Sócios, Saúde, Contribuição, Projetos, Recepção, Agenda e Configurações." width="2536" height="1291" fetchpriority="high">
+          </div>
+        </div>
+        <div class="confianca">
+          <p class="confianca-titulo">Usado por instituições como</p>
+          <div class="confianca-trilho">
+          <ul class="confianca-logos">
+            <li><img src="assets/img/instituicoes/laje.png" alt="Lar Amor Abrigo a Jesus (LAJE)"></li>
+            <li><img src="assets/img/instituicoes/confraria-miados-latidos.png" alt="Confraria dos Miados e Latidos"></li>
+            <li><img src="assets/img/instituicoes/vida-relevante.png" alt="Instituto Vida Relevante"></li>
+            <li><img src="assets/img/instituicoes/favela-compassiva.avif" alt="Favela Compassiva"></li>
+            <li><img src="assets/img/instituicoes/lar-dos-velhinhos-vicosa.webp" alt="Lar dos Velhinhos de Viçosa"></li>
+            <li aria-hidden="true"><img src="assets/img/instituicoes/laje.png" alt=""></li>
+            <li aria-hidden="true"><img src="assets/img/instituicoes/confraria-miados-latidos.png" alt=""></li>
+            <li aria-hidden="true"><img src="assets/img/instituicoes/vida-relevante.png" alt=""></li>
+            <li aria-hidden="true"><img src="assets/img/instituicoes/favela-compassiva.avif" alt=""></li>
+            <li aria-hidden="true"><img src="assets/img/instituicoes/lar-dos-velhinhos-vicosa.webp" alt=""></li>
+          </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. O que é (projeto, universidade, história e vídeo) -->
+    <section id="o-que-e" class="secao-suave" aria-labelledby="titulo-o-que-e">
+      <div class="container">
+        <div class="oque-topo">
+          <div>
+            <span class="rotulo">O QUE É?</span>
+            <h2 id="titulo-o-que-e">Um sistema feito dentro da universidade pública</h2>
+          </div>
+          <div class="oque-paragrafos">
+            <p class="oque-lead">O WeGIA é um sistema on-line para a gestão de instituições do terceiro setor. Ele reúne em um só lugar o cadastro de atendidos, funcionários e voluntários, o controle de estoque e doações, a saúde dos atendidos, a comunicação entre setores e a arrecadação de contribuições.</p>
+            <p>Funciona no navegador, no computador ou no celular, sem instalar nada nas máquinas da equipe. Cada instituição escolhe quais módulos usar.</p>
+          </div>
+        </div>
+
+        <div class="oque-grade">
+          <div id="video" class="oque-video">
+            <div class="video">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/M_DEXS-fZ3w"
+              title="Vídeo de apresentação do WeGIA no YouTube"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allowfullscreen></iframe>
+          </div>
+          <p class="nota">O vídeo não abriu? <a href="https://www.youtube.com/watch?v=M_DEXS-fZ3w">Assista direto no YouTube</a> ou veja a <a href="https://www.youtube.com/playlist?list=PLvRT7K1j00AM7kUT9Lha5r-reSMvgbpt1">lista de vídeos do WeGIA</a>.</p>
+          </div>
+          <div class="cartao oque-fatos">
+            <dl class="ad-linhas oque-linhas">
+            <div><dt>O projeto</dt><dd>Um projeto de extensão em que estudantes desenvolvem o sistema e apoiam as instituições que o usam.</dd></div>
+            <div><dt>A universidade</dt><dd>UFCI/RJ – Universidade Federal de Ciência e Inovação do Rio de Janeiro, instituição pública federal.</dd></div>
+            <div><dt>A história</dt><dd>O projeto foi apresentado no Latinoware 2024, congresso latino-americano de software livre. <a href="https://doi.org/10.5753/latinoware.2024.245668">Leia o artigo</a>.</dd></div>
+          </dl>
+          </div>
+        </div>
+        <div class="botoes cta-secao"><a class="botao" href="#software">Conheça o sistema <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- 3. Para quem é -->
+    <section id="por-que" aria-labelledby="titulo-por-que">
+      <div class="container">
+        <span class="rotulo">PARA QUEM É?</span>
+        <h2 id="titulo-por-que">O WeGIA foi feito para a sua instituição</h2>
+        <ul class="para-voce">
+          <li class="cartao">
+            <span class="para-voce-num" aria-hidden="true">01</span>
+            <h3>Quer sair do papel e das planilhas?</h3>
+            <p>Tudo fica organizado e acessível pelo navegador, no computador ou no celular.</p>
+          </li>
+          <li class="cartao">
+            <span class="para-voce-num" aria-hidden="true">02</span>
+            <h3>Precisa de um sistema custo benefício?</h3>
+            <p>Por ser software livre, o WeGIA não tem custo de licença. Além disso, disponibiliza mais de 10 módulos com diversas funcionalidades</p>
+          </li>
+          <li class="cartao">
+            <span class="para-voce-num" aria-hidden="true">03</span>
+            <h3>Tem dificuldade para arrecadar doações em dinheiro?</h3>
+            <p>Receba contribuições online por Pix, boleto ou cartão de crédito, únicas ou mensais, e acompanhe tudo pelo sistema.</p>
+          </li>
+          <li class="cartao">
+            <span class="para-voce-num" aria-hidden="true">04</span>
+            <h3>Não tem equipe de TI?</h3>
+            <p>Firme uma <a href="#parceria">parceria de estágio</a> com a UFCI/RJ e contrate estudantes para cuidar das demandas de tecnologia da sua instituição</p>
+          </li>
+        </ul>
+        <div class="botoes cta-secao"><a class="botao" href="#contato">Quero o WeGIA na minha instituição <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- 4. Quem usa (Instituições participantes) -->
+    <section id="instituicoes" class="secao-suave" aria-labelledby="titulo-instituicoes">
+      <div class="container">
+        <div class="texto">
+          <span class="rotulo">QUEM USA?</span>
+          <h2 id="titulo-instituicoes">Instituições participantes</h2>
+        </div>
+        <ul class="instituicoes">
+          <li class="cartao instituicao"><img src="assets/img/instituicoes/laje.png" alt="Logo Lar Amor Abrigo a Jesus (LAJE)" loading="lazy"><span>Lar Amor Abrigo a Jesus (LAJE)</span></li>
+          <li class="cartao instituicao"><img src="assets/img/instituicoes/confraria-miados-latidos.png" alt="Logo Confraria dos Miados e Latidos" loading="lazy"><span>Confraria dos Miados e Latidos</span></li>
+          <li class="cartao instituicao"><img src="assets/img/instituicoes/vida-relevante.png" alt="Logo Instituto Vida Relevante" loading="lazy"><span>Instituto Vida Relevante</span></li>
+          <li class="cartao instituicao"><img src="assets/img/instituicoes/favela-compassiva.avif" alt="Logo Favela Compassiva" loading="lazy"><span>Favela Compassiva</span></li>
+          <li class="cartao instituicao"><img src="assets/img/instituicoes/lar-dos-velhinhos-vicosa.webp" alt="Logo Lar dos Velhinhos de Viçosa" loading="lazy"><span>Lar dos Velhinhos de Viçosa</span></li>
+        </ul>
+        <div class="botoes cta-secao"><a class="botao" href="#contato">Sua instituição pode ser a próxima <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- 5. O que o sistema faz + demonstração -->
+    <section id="software" aria-labelledby="titulo-software">
+      <div class="container">
+        <div class="texto">
+          <span class="rotulo">Funcionalidades</span>
+          <h2 id="titulo-software">O que o sistema faz?</h2>
+          <p>O WeGIA é dividido em módulos, cada um com diversas funcionalidades. Clique em um módulo para ver a tela e o que ele oferece.</p>
+        </div>
+
+        <!-- Módulos conferidos em LabRedesCefetRJ/WeGIA@master (web/html/menu.php e README.md) em 01/12/2026. -->
+
+        <ul class="grade grade-5">
+          <li><button class="cartao cartao-modulo" type="button" popovertarget="modulo-pessoas"><h3>Pessoas</h3><p>Cadastro de funcionários, atendidos e voluntários, com processo de aceitação e ocorrências.</p><span class="ver-mais" aria-hidden="true">Ver tela e detalhes</span></button></li>
+          <li><button class="cartao cartao-modulo" type="button" popovertarget="modulo-saude"><h3>Saúde</h3><p>Ficha médica, medicamentos, sinais vitais e intercorrências.</p><span class="ver-mais" aria-hidden="true">Ver tela e detalhes</span></button></li>
+          <li><button class="cartao cartao-modulo" type="button" popovertarget="modulo-material"><h3>Material e Patrimônio</h3><p>Fornecedores, cotações, entradas, saídas, estoque e almoxarifados.</p><span class="ver-mais" aria-hidden="true">Ver tela e detalhes</span></button></li>
+          <li><button class="cartao cartao-modulo" type="button" popovertarget="modulo-socios"><h3>Sócios</h3><p>Cadastro de sócios, carnês e boletos, relatórios e programa de benefícios.</p><span class="ver-mais" aria-hidden="true">Ver tela e detalhes</span></button></li>
+          <li><button class="cartao cartao-modulo" type="button" popovertarget="modulo-contribuicao"><h3>Contribuição</h3><p>Doações online por cartão, Pix ou boleto, com segunda via e comprovantes.</p><span class="ver-mais" aria-hidden="true">Ver tela e detalhes</span></button></li>
+          <li><button class="cartao cartao-modulo" type="button" popovertarget="modulo-memorando"><h3>Memorando</h3><p>Troca de mensagens entre os setores, com menos papel.</p><span class="ver-mais" aria-hidden="true">Ver tela e detalhes</span></button></li>
+          <li><button class="cartao cartao-modulo" type="button" popovertarget="modulo-projetos"><h3>Projetos</h3><p>Cadastro e acompanhamento dos projetos da instituição.</p><span class="ver-mais" aria-hidden="true">Ver tela e detalhes</span></button></li>
+          <li><button class="cartao cartao-modulo" type="button" popovertarget="modulo-agenda"><h3>Agenda</h3><p>Escalas da equipe e lembretes.</p><span class="ver-mais" aria-hidden="true">Ver tela e detalhes</span></button></li>
+          <li><button class="cartao cartao-modulo" type="button" popovertarget="modulo-pet"><h3>Pet</h3><p>Cadastro de animais, saúde e vacinação, e adotantes.</p><span class="ver-mais" aria-hidden="true">Ver tela e detalhes</span></button></li>
+          <li><button class="cartao cartao-modulo" type="button" popovertarget="modulo-recepcao"><h3>Recepção</h3><p>Livro de visitas com registro de entrada e saída.</p><span class="ver-mais" aria-hidden="true">Ver tela e detalhes</span></button></li>
+        </ul>
+
+        <div class="modulo-detalhe" id="modulo-pessoas" popover role="dialog" aria-labelledby="modulo-pessoas-titulo">
+          <div class="modulo-cabeca">
+            <h3 id="modulo-pessoas-titulo">Pessoas</h3>
+            <button class="fechar" type="button" popovertarget="modulo-pessoas" popovertargetaction="hide" aria-label="Fechar">×</button>
+          </div>
+          <div class="prints" role="group" aria-label="Telas do módulo Pessoas">
+            <figure><img src="assets/img/modulos/pessoas-atendido.png" alt="Perfil de um atendido no WeGIA" width="1440" height="1000" loading="lazy"><figcaption>Atendido</figcaption></figure>
+            <figure><img src="assets/img/modulos/pessoas-funcionario.png" alt="Perfil de um funcionário no WeGIA" width="1440" height="1000" loading="lazy"><figcaption>Funcionário</figcaption></figure>
+            <figure><img src="assets/img/modulos/pessoas-voluntario.png" alt="Perfil de um voluntário no WeGIA" width="1440" height="1000" loading="lazy"><figcaption>Voluntário</figcaption></figure>
+          </div>
+          <p class="nota prints-dica">Deslize para ver as três telas.</p>
+          <p>Cadastro de funcionários, atendidos e voluntários, com processo de aceitação e ocorrências.</p>
+          <ul>
+            <li>Funcionários: cadastro e informações</li>
+            <li>Atendidos: processo de aceitação, cadastro, informações e registro de ocorrências</li>
+            <li>Voluntários: cadastro e informações</li>
+          </ul>
+        </div>
+        <div class="modulo-detalhe" id="modulo-saude" popover role="dialog" aria-labelledby="modulo-saude-titulo">
+          <div class="modulo-cabeca">
+            <h3 id="modulo-saude-titulo">Saúde</h3>
+            <button class="fechar" type="button" popovertarget="modulo-saude" popovertargetaction="hide" aria-label="Fechar">×</button>
+          </div>
+          <img src="assets/img/modulos/saude.png" alt="Tela de informações do paciente, com prontuário no WeGIA" width="1440" height="1000" loading="lazy">
+          <p>Ficha médica, medicamentos, sinais vitais e intercorrências.</p>
+          <ul>
+            <li>Paciente: cadastro de ficha médica e informações dos pacientes</li>
+            <li>Registro diário: administração de medicamentos, sinais vitais e intercorrências</li>
+          </ul>
+        </div>
+        <div class="modulo-detalhe" id="modulo-material" popover role="dialog" aria-labelledby="modulo-material-titulo">
+          <div class="modulo-cabeca">
+            <h3 id="modulo-material-titulo">Material e Patrimônio</h3>
+            <button class="fechar" type="button" popovertarget="modulo-material" popovertargetaction="hide" aria-label="Fechar">×</button>
+          </div>
+          <img src="assets/img/modulos/material.png" alt="Tela de estoque por almoxarifado no WeGIA" width="1440" height="1000" loading="lazy">
+          <p>Fornecedores, cotações, entradas, saídas, estoque e almoxarifados.</p>
+          <ul>
+            <li>Processo de compra: fornecedores e cotações</li>
+            <li>Entrada e saída: registro e consulta</li>
+            <li>Estoque: produtos, almoxarifados e geração de relatório</li>
+          </ul>
+        </div>
+        <div class="modulo-detalhe" id="modulo-socios" popover role="dialog" aria-labelledby="modulo-socios-titulo">
+          <div class="modulo-cabeca">
+            <h3 id="modulo-socios-titulo">Sócios</h3>
+            <button class="fechar" type="button" popovertarget="modulo-socios" popovertargetaction="hide" aria-label="Fechar">×</button>
+          </div>
+          <img src="assets/img/modulos/socios.png" alt="Tela de controle de sócios no WeGIA" width="1440" height="1000" loading="lazy">
+          <p>Cadastro de sócios, carnês e boletos, relatórios e programa de benefícios.</p>
+          <ul>
+            <li>Lista e relatórios de sócios</li>
+            <li>Contribuições: geração de carnê ou boleto e controle de contribuições</li>
+            <li>Tags e vídeo de demonstração</li>
+            <li>Programa de benefícios: regras e parceiros institucionais</li>
+          </ul>
+        </div>
+        <div class="modulo-detalhe" id="modulo-contribuicao" popover role="dialog" aria-labelledby="modulo-contribuicao-titulo">
+          <div class="modulo-cabeca">
+            <h3 id="modulo-contribuicao-titulo">Contribuição</h3>
+            <button class="fechar" type="button" popovertarget="modulo-contribuicao" popovertargetaction="hide" aria-label="Fechar">×</button>
+          </div>
+          <img src="assets/img/modulos/contribuicao.png" alt="Página pública de contribuição com boleto, Pix e cartão no WeGIA" width="1440" height="1000" loading="lazy">
+          <p>Doações online por cartão, Pix ou boleto, com segunda via e comprovantes.</p>
+          <ul>
+            <li>Gerenciamento: gateway, meios e regras de pagamento, captcha</li>
+            <li>Links públicos: formas de contribuição, segunda via e comprovantes</li>
+          </ul>
+        </div>
+        <div class="modulo-detalhe" id="modulo-memorando" popover role="dialog" aria-labelledby="modulo-memorando-titulo">
+          <div class="modulo-cabeca">
+            <h3 id="modulo-memorando-titulo">Memorando</h3>
+            <button class="fechar" type="button" popovertarget="modulo-memorando" popovertargetaction="hide" aria-label="Fechar">×</button>
+          </div>
+          <img src="assets/img/modulos/memorando.png" alt="Caixa de entrada de memorandos no WeGIA" width="1440" height="1000" loading="lazy">
+          <p>Troca de mensagens entre os setores, com menos papel.</p>
+          <ul>
+            <li>Caixa de entrada</li>
+            <li>Criação de memorandos</li>
+            <li>Memorandos despachados</li>
+          </ul>
+        </div>
+        <div class="modulo-detalhe" id="modulo-projetos" popover role="dialog" aria-labelledby="modulo-projetos-titulo">
+          <div class="modulo-cabeca">
+            <h3 id="modulo-projetos-titulo">Projetos</h3>
+            <button class="fechar" type="button" popovertarget="modulo-projetos" popovertargetaction="hide" aria-label="Fechar">×</button>
+          </div>
+          <img src="assets/img/modulos/projetos.png" alt="Lista de projetos da instituição no WeGIA" width="1440" height="1000" loading="lazy">
+          <p>Cadastro e acompanhamento dos projetos da instituição.</p>
+          <ul>
+            <li>Cadastro de projetos</li>
+            <li>Informações dos projetos</li>
+          </ul>
+        </div>
+        <div class="modulo-detalhe" id="modulo-agenda" popover role="dialog" aria-labelledby="modulo-agenda-titulo">
+          <div class="modulo-cabeca">
+            <h3 id="modulo-agenda-titulo">Agenda</h3>
+            <button class="fechar" type="button" popovertarget="modulo-agenda" popovertargetaction="hide" aria-label="Fechar">×</button>
+          </div>
+          <img src="assets/img/modulos/agenda.png" alt="Calendário com escalas das equipes no WeGIA" width="1440" height="1000" loading="lazy">
+          <p>Escalas da equipe e lembretes.</p>
+          <ul>
+            <li>Gerenciamento da agenda: escalas e lembretes</li>
+          </ul>
+        </div>
+        <div class="modulo-detalhe" id="modulo-pet" popover role="dialog" aria-labelledby="modulo-pet-titulo">
+          <div class="modulo-cabeca">
+            <h3 id="modulo-pet-titulo">Pet</h3>
+            <button class="fechar" type="button" popovertarget="modulo-pet" popovertargetaction="hide" aria-label="Fechar">×</button>
+          </div>
+          <img src="assets/img/modulos/pet.png" alt="Perfil de um pet no WeGIA" width="1440" height="1000" loading="lazy">
+          <p>Cadastro de animais, saúde e vacinação, e adotantes.</p>
+          <ul>
+            <li>Cadastro e informações dos pets</li>
+            <li>Saúde pet: ficha médica, vacinação, vermifugação e medicamentos</li>
+            <li>Adotantes: cadastro e informações</li>
+          </ul>
+        </div>
+        <div class="modulo-detalhe" id="modulo-recepcao" popover role="dialog" aria-labelledby="modulo-recepcao-titulo">
+          <div class="modulo-cabeca">
+            <h3 id="modulo-recepcao-titulo">Recepção</h3>
+            <button class="fechar" type="button" popovertarget="modulo-recepcao" popovertargetaction="hide" aria-label="Fechar">×</button>
+          </div>
+          <img src="assets/img/modulos/recepcao.png" alt="Registro de entrada de visitantes no WeGIA" width="1440" height="1000" loading="lazy">
+          <p>Livro de visitas com registro de entrada e saída.</p>
+          <ul>
+            <li>Livro de visitas: registro de entrada, registro de saída e histórico de visitas</li>
+          </ul>
+        </div>
+        <div id="demonstracao" class="cartao demo-cta">
+          <div>
+            <h3 id="titulo-demonstracao">Quer testar o sistema sem compromisso?</h3>
+            <p>Explore as telas com dados de exemplo. Não cadastre dados reais.</p>
+          </div>
+          <a class="botao" href="https://demo.wegia.org/">Abrir a demonstração</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Como adotar / implantar (subseções: Licenciamento, Suporte › Convênio, Custo de hospedagem) -->
+    <section id="como-adotar" class="secao-suave" aria-labelledby="titulo-adotar">
+      <div class="container ad-grade">
+        <div class="ad-intro">
+          <h2 id="titulo-adotar">Como implantar o <span class="ad-destaque">WeGIA</span>?</h2>
+          <p>Veja o que custa e quem cuida de cada parte: licença, suporte e hospedagem.</p>
+          <nav class="ad-pontos" aria-label="Partes desta seção">
+            <a href="#quanto-custa" aria-label="Quanto custa"></a>
+            <a href="#software-livre" aria-label="Licenciamento"></a>
+            <a href="#suporte" aria-label="Suporte"></a>
+            <a href="#hospedagem" aria-label="Custo de hospedagem"></a>
+          </nav>
+        </div>
+
+        <div class="ad-paineis">
+          <!-- Quanto custa -->
+          <article id="quanto-custa" class="ad-painel" aria-labelledby="titulo-custa">
+            <h3 id="titulo-custa" class="ad-eyebrow">Quanto custa?</h3>
+            <p class="ad-frase">Sem custo para licenciar ou receber suporte.</p>
+            <table class="ad-tabela">
+              <caption class="sr-only">Custos para adotar o WeGIA</caption>
+              <tbody>
+                <tr><th scope="row">Licença</th><td><strong>R$ 0,00</strong></td></tr>
+                <tr><th scope="row">Suporte</th><td><strong>R$ 0,00</strong> <a class="ad-condicoes" href="#suporte">Ver condições <span aria-hidden="true">→</span></a></td></tr>
+                <tr><th scope="row">Hospedagem</th><td>Recomendamos Linode, a partir de US$ 9/mês. <a class="ad-condicoes" href="#hospedagem" aria-label="A equipe oferece um teste de 60 dias grátis">Teste 60 dias grátis <span aria-hidden="true">→</span></a></td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <!-- 6.1 Licenciamento -->
+          <article id="software-livre" class="ad-painel" aria-labelledby="titulo-livre">
+            <h3 id="titulo-livre" class="ad-eyebrow">Licenciamento</h3>
+            <p class="ad-frase">Software livre, do código ao uso.</p>
+            <p>O código do WeGIA é aberto: sem custo de licença e sem dependência de uma única empresa.</p>
+            <dl class="ad-linhas">
+              <div><dt>Licença</dt><dd><a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL</a> (Licença Pública Geral GNU)</dd></div>
+              <div><dt>Você pode</dt><dd>Usar, estudar, modificar e compartilhar o sistema.</dd></div>
+            </dl>
+            <!-- Licença confirmada pela equipe: GNU GPL. Obs.: o arquivo LICENSE e o README do repositório ainda indicam CC BY 4.0. -->
+            <a class="botao ad-botao" href="https://github.com/LabRedesCefetRJ/WeGIA">Ver o código no GitHub <span aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- 6.2 Suporte -->
+          <article id="suporte" class="ad-painel" aria-labelledby="titulo-suporte">
+            <h3 id="titulo-suporte" class="ad-eyebrow">Suporte</h3>
+            <p class="ad-frase">Uma equipe e estagiários da UFCI/RJ ao lado da sua instituição.</p>
+            <p>A equipe apoia a implantação e o desenvolvimento de funcionalidades demandadas.</p>
+
+            <!-- 6.2.1 Convênio -->
+            <div id="parceria" class="ad-sub">
+              <h4 id="titulo-parceria">Convênio com a UFCI/RJ</h4>
+              <p>Por meio de um convênio de estágio (Lei 11.788/2008), estudantes da UFCI/RJ trabalham no WeGIA atendendo às demandas da sua instituição.</p>
+              <!-- TODO: definir o conteúdo da 4ª coluna. Confirmar se o valor é mensal e se inclui o seguro. -->
+              <table class="ad-tabela ad-tabela-convenio">
+                <caption class="sr-only">Tipos de estagiário do convênio com a UFCI/RJ</caption>
+                <thead>
+                  <tr><th scope="col">NÍVEL DO ESTAGIÁRIO</th><th scope="col">H/SEM.</th><th scope="col">VALOR/M.*</th><th scope="col"><span class="sr-only">A definir</span></th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Técnico</th><td data-rotulo="H/sem.">8 h</td><td data-rotulo="Valor/m.*"><strong>R$ 0,00</strong></td><td class="td-nota"><span class="ad-selo ad-selo-tabela">Sujeito à disponibilidade</span></td></tr>
+                  <tr><th scope="row">Técnico</th><td data-rotulo="H/sem.">16 h</td><td data-rotulo="Valor/m.*"><strong>R$ 400,00</strong></td><td class="td-nota"></td></tr>
+                  <tr><th scope="row">Graduação</th><td data-rotulo="H/sem.">12 h</td><td data-rotulo="Valor/m.*"><strong>R$ 500,00</strong></td><td class="td-nota"></td></tr>
+                  <tr><th scope="row">Graduação</th><td data-rotulo="H/sem.">20 h</td><td data-rotulo="Valor/m.*"><strong>R$ 850,00</strong></td><td class="td-nota"></td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><td colspan="4" class="ad-nota-vermelha">* Valores recomendados, já adotados em outras parcerias.</td></tr>
+                </tfoot>
+              </table>
+            </div>
+            <a class="botao ad-botao" href="#contato">Falar com a equipe <span aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- 6.3 Custo de hospedagem -->
+          <article id="hospedagem" class="ad-painel" aria-labelledby="titulo-hospedagem">
+            <h3 id="titulo-hospedagem" class="ad-eyebrow">Custo de hospedagem</h3>
+            <p class="ad-frase">Teste por 60 dias. Depois, a hospedagem é sua.</p>
+            <p>A hospedagem mantém o sistema no ar. <strong>A hospedagem definitiva é contratada e paga pela instituição.</strong></p>
+
+            <!-- 6.3.1 Teste por 60 dias -->
+            <div id="experimentacao" class="ad-sub">
+              <h4>Teste por 60 dias</h4>
+              <dl class="ad-linhas">
+                <div><dt>Requisito</dt><dd><strong>Disponível somente após firmar o <a href="#parceria">convênio com a UFCI/RJ</a>.</strong></dd></div>
+                <div><dt>Como</dt><dd>Código promocional da Linode (Akamai Cloud), fornecido pela equipe.</dd></div>
+                <div><dt>Prazo</dt><dd>60 dias sem pagar hospedagem.</dd></div>
+                <div><dt>Depois</dt><dd>A instituição contrata e paga a hospedagem definitiva, a partir de US$ 9/mês.</dd></div>
+              </dl>
+              <p class="ad-nota">A Linode é um serviço de terceiros. O valor está sujeito a mudanças.</p>
+              <!-- Nunca publicar o código promocional da Linode. -->
+            </div>
+            <a class="botao ad-botao" href="#contato">Entre em contato já <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Processo de adesão -->
+    <section id="adesao" aria-labelledby="titulo-adesao">
+      <div class="container">
+        <div class="texto">
+          <span class="rotulo">Passo a passo</span>
+          <h2 id="titulo-adesao">Processo de adesão</h2>
+        </div>
+        <ol class="etapas">
+          <li><h3>Fale com a equipe</h3><p>Use um dos <a href="#contato">canais de contato</a> para tirar dúvidas.</p></li>
+          <li><h3>Formalize a parceria</h3><p>Assine o convênio de estágio com a UFCI/RJ e os Termos de Compromisso de Estágio.</p></li>
+          <li><h3>Teste por 60 dias</h3><p>Com o convênio firmado, use o <a href="#experimentacao">período de experimentação</a> para testar o sistema.</p></li>
+          <li><h3>Contrate a hospedagem definitiva</h3><p>Escolha e contrate a hospedagem, que fica por conta da instituição.</p></li>
+        </ol>
+        <div class="botoes cta-secao"><a class="botao" href="#contato">Dar o primeiro passo <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- 8. Perguntas frequentes -->
+    <section id="perguntas" class="secao-suave" aria-labelledby="titulo-perguntas">
+      <div class="container">
+        <span class="rotulo">Dúvidas</span>
+        <h2 id="titulo-perguntas">Perguntas frequentes</h2>
+        <div class="perguntas">
+          <details>
+            <summary>Preciso pagar para usar o WeGIA?</summary>
+            <div><p>Não há pagamento de licença, porque o WeGIA é software livre. A hospedagem definitiva tem custo e é paga pela instituição. Na parceria com estágio, o custo é o seguro contra acidentes pessoais dos estagiários.</p></div>
+          </details>
+          <details>
+            <summary>A equipe do WeGIA cuida da hospedagem?</summary>
+            <div><p>Não. A equipe oferece suporte, mas a hospedagem definitiva é responsabilidade da instituição.</p></div>
+          </details>
+          <details>
+            <summary>A hospedagem de 60 dias é gratuita para sempre?</summary>
+            <div><p>Não. Os 60 dias são um período de experimentação, disponível somente após firmar o convênio com a UFCI/RJ. Depois disso, a instituição contrata e paga a hospedagem.</p></div>
+          </details>
+          <details>
+            <summary>Os estagiários recebem bolsa da instituição?</summary>
+            <div><p>Não. Os estagiários do WeGIA fazem estágio obrigatório. A instituição paga apenas o seguro contra acidentes pessoais.</p></div>
+          </details>
+          <details>
+            <summary>O estágio gera vínculo de emprego?</summary>
+            <div><p>Não, desde que os requisitos da Lei do Estágio (Lei 11.788/2008) sejam cumpridos.</p></div>
+          </details>
+          <details>
+            <summary>Quantos estagiários a instituição recebe?</summary>
+            <div><p>Não há uma quantidade garantida. Depende da disponibilidade de estudantes e da seleção feita pela UFCI/RJ.</p></div>
+          </details>
+          <details>
+            <summary>Por quanto tempo vale o convênio?</summary>
+            <div><p>O convênio vale 5 anos. Qualquer parte pode encerrá-lo com aviso por escrito de 30 dias.</p></div>
+          </details>
+          <details>
+            <summary>Posso colocar dados reais na demonstração?</summary>
+            <div><p>Não. A demonstração serve apenas para conhecer as telas do sistema.</p></div>
+          </details>
+        </div>
+        <div class="botoes cta-secao"><p>Ainda tem dúvidas?</p><a class="botao botao-secundario" href="#contato">Fale com a equipe <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- 9. Contato -->
+    <section id="contato" class="contato-destaque" aria-labelledby="titulo-contato">
+      <div class="container">
+        <div class="texto">
+          <span class="rotulo">Contato</span>
+          <h2 id="titulo-contato">Quer implantar o WeGIA na sua instituição?</h2>
+          <p>Fale com a equipe do projeto. Ajudamos você a firmar o convênio com a UFCI/RJ, começar o teste de 60 dias e colocar o sistema para funcionar. Também respondemos dúvidas.</p>
+        </div>
+        <div class="botoes contato-botoes">
+          <a class="botao botao-grande" href="https://wa.me/5522981303160?text=Ol%C3%A1!%20Tenho%20interesse%20em%20implantar%20o%20WeGIA%20na%20minha%20institui%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero implantar o WeGIA <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="nota contato-nota">Atendimento pelo WhatsApp: <a href="https://wa.me/5522981303160?text=Ol%C3%A1!%20Tenho%20interesse%20em%20implantar%20o%20WeGIA%20na%20minha%20institui%C3%A7%C3%A3o." target="_blank" rel="noopener">+55 22 98130-3160</a></p>
+        <ul class="canais">
+          <li class="cartao">
+            <h3>WhatsApp</h3>
+            <p><a href="https://wa.me/5522981303160?text=Ol%C3%A1!%20Tenho%20interesse%20em%20implantar%20o%20WeGIA%20na%20minha%20institui%C3%A7%C3%A3o." target="_blank" rel="noopener">+55 22 98130-3160</a></p>
+          </li>
+          <li class="cartao">
+            <h3>Coordenação do projeto</h3>
+            <p><a href="https://bsi.cefet-rj.br/~lazarin/">Prof. Nilson Lazarin (UFCI/RJ)</a></p>
+          </li>
+          <li class="cartao">
+            <h3>Código do sistema</h3>
+            <p><a href="https://github.com/LabRedesCefetRJ/WeGIA">Repositório no GitHub</a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div>
+        <div class="rodape-logos">
+          <img src="assets/img/logo-wegia.png" alt="WeGIA" width="72" height="54">
+          <span class="rodape-sep" aria-hidden="true"></span>
+          <img src="assets/img/logo-ufci-rj-branco.png" alt="UFCI/RJ – Universidade Federal de Ciência e Inovação do Rio de Janeiro" width="185" height="80">
+        </div>
+        <p>Web Gerenciador para Instituições Assistenciais. Software livre desenvolvido pela Extensão Universitária da UFCI/RJ.</p>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <ul>
+          <li><a href="#software">Funcionalidades</a></li>
+          <li><a href="#parceria">Parceria</a></li>
+          <li><a href="#perguntas">Perguntas frequentes</a></li>
+          <li><a href="https://github.com/LabRedesCefetRJ/WeGIA">Código no GitHub</a></li>
+          <li><a href="#apresentacao">Voltar ao topo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
