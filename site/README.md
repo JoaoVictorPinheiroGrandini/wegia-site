@@ -24,9 +24,7 @@ Abra `index.html` no navegador. Não há etapa de build.
 
 ## Como publicar no GitHub Pages
 
-1. Envie os arquivos para um repositório no GitHub.
-2. Em **Settings → Pages**, escolha **Deploy from a branch**, a branch `main` e a pasta `/ (root)`.
-3. Depois de publicado, preencha `og:url` no `<head>` com o endereço final.
+O workflow `.github/workflows/pages.yml` publica a pasta `site/` no GitHub Pages a cada push na `main`. Também pode ser iniciado manualmente na aba **Actions**.
 
 ## Dependências
 
